@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padaria Pão Quentinho</title>
+<style>
+:root{--brown:#603b2a;--cream:#fff8ed;--orange:#d97736}*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:#33251e}
+header{background:var(--brown);color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:1.6rem}.hero{padding:38px 7%;background:#f3dfc6}
+.hero h2{font-size:2rem;margin:0 0 10px}.wrap{padding:28px 7%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0001}
+.price{font-weight:bold;color:var(--orange);font-size:1.25rem}
+form{display:grid;gap:10px;margin-top:14px}input,select,button{padding:11px;border-radius:8px;border:1px solid #ddd;font-size:1rem}
+button{background:var(--orange);color:white;border:0;font-weight:bold;cursor:pointer}
+.notice{padding:12px;background:#e4f4df;border-radius:8px;margin:12px 0}
+footer{text-align:center;padding:20px;background:var(--brown);color:white}
+</style></head><body>
+<header><h1>🥖 Padaria Pão Quentinho</h1><span>Pedido online</span></header>
+<section class="hero"><h2>Seu pão fresquinho sem fila!</h2><p>Escolha os produtos, informe seus dados e envie seu pedido para a padaria.</p></section>
+<main class="wrap"><h2>Produtos disponíveis</h2>
+{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+<div class="cards">{% for produto in produtos %}<article class="card">
+<h3>{{ produto.nome }}</h3><p>{{ produto.descricao }}</p><p class="price">R$ {{ produto.preco|floatformat:2 }}</p>
+<form method="post" action="{% url 'pedido' %}">{% csrf_token %}
+<input name="nome" placeholder="Seu nome" required><input name="telefone" placeholder="Telefone" required>
+<input name="endereco" placeholder="Endereço para retirada/entrega" required>
+<input type="hidden" name="produto" value="{{ produto.id }}">
+<label>Quantidade <input type="number" name="quantidade" value="1" min="1" required></label>
+<button type="submit">Fazer pedido</button></form></article>
+{% empty %}<p>Cadastre produtos pelo painel administrativo (/admin).</p>{% endfor %}</div></main>
+<footer>Padaria Pão Quentinho • Atendimento com carinho</footer></body></html>
